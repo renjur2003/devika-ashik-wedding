@@ -28,7 +28,7 @@ export const FloatingNavbar: React.FC = () => {
   const navItems = [
     { label: 'Invitation', icon: Heart, target: 'hero-section' },
     { label: 'Our Story', icon: BookOpen, target: 'story-section' },
-    { label: 'Ceremony & RSVP', icon: Calendar, target: 'ceremony-section' },
+    { label: 'Ceremony & Reply', icon: Calendar, target: 'ceremony-section' },
   ];
 
   return (

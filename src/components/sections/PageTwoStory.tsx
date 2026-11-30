@@ -23,12 +23,13 @@ export const PageTwoStory: React.FC<PageTwoStoryProps> = ({ onContinueToCeremony
       id="story-section"
       className="relative w-full py-20 px-4 sm:px-6 text-[#242D23] overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #F1F5EE 0%, #FAF6EE 52%, #F6EFE5 100%)',
+        background: 'linear-gradient(165deg, #EEF3EB 0%, #FAF6EE 55%, #F7ECE9 100%)',
       }}
     >
-      {/* Clean Soft Ambient Glows */}
-      <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#8FA88B]/15 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#E8A598]/18 blur-3xl pointer-events-none" />
+      {/* Soft Botanical Silk Ambient Glows */}
+      <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#8FA88B]/18 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#E8A598]/22 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border border-[#C5A869]/15 pointer-events-none" />
 
       <div className="max-w-4xl w-full mx-auto relative z-10">
 
@@ -40,8 +41,8 @@ export const PageTwoStory: React.FC<PageTwoStoryProps> = ({ onContinueToCeremony
           transition={{ duration: 0.7 }}
           className="text-center mb-10 space-y-2"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#8FA88B]/40 shadow-sm text-[#364B33] text-xs font-sans tracking-[0.2em] uppercase font-bold">
-            <BookOpen className="w-3.5 h-3.5 text-[#5A7356]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#C5A869]/45 shadow-sm text-[#364B33] text-xs font-sans tracking-[0.2em] uppercase font-bold">
+            <BookOpen className="w-3.5 h-3.5 text-[#B8566B]" />
             <span>Chapter 02 • Our Journey</span>
           </div>
 
@@ -62,12 +63,14 @@ export const PageTwoStory: React.FC<PageTwoStoryProps> = ({ onContinueToCeremony
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative rounded-[2rem] bg-white/90 backdrop-blur-md border border-[#C5A869]/45 shadow-[0_20px_55px_rgba(54,75,51,0.10)] p-6 sm:p-10 overflow-hidden"
+          className="relative rounded-[2rem] bg-[#FFFDF9]/95 backdrop-blur-md border border-[#C5A869]/50 shadow-[0_24px_60px_rgba(54,75,51,0.12)] p-6 sm:p-10 overflow-hidden"
         >
-          <div className="absolute top-3 left-3 opacity-55 pointer-events-none"><CornerOrnament position="top-left" size={24} color="#C5A869" /></div>
-          <div className="absolute top-3 right-3 opacity-55 pointer-events-none"><CornerOrnament position="top-right" size={24} color="#C5A869" /></div>
-          <div className="absolute bottom-3 left-3 opacity-55 pointer-events-none"><CornerOrnament position="bottom-left" size={24} color="#C5A869" /></div>
-          <div className="absolute bottom-3 right-3 opacity-55 pointer-events-none"><CornerOrnament position="bottom-right" size={24} color="#C5A869" /></div>
+          {/* Top Pastel Silk Accent Bar */}
+          <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#8FA88B] via-[#C5A869] to-[#E8A598] opacity-85" />
+          <div className="absolute top-4 left-3.5 opacity-55 pointer-events-none"><CornerOrnament position="top-left" size={24} color="#C5A869" /></div>
+          <div className="absolute top-4 right-3.5 opacity-55 pointer-events-none"><CornerOrnament position="top-right" size={24} color="#C5A869" /></div>
+          <div className="absolute bottom-3 left-3.5 opacity-55 pointer-events-none"><CornerOrnament position="bottom-left" size={24} color="#C5A869" /></div>
+          <div className="absolute bottom-3 right-3.5 opacity-55 pointer-events-none"><CornerOrnament position="bottom-right" size={24} color="#C5A869" /></div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             {/* Left: Single Middle Image in Clean Arch Frame */}
@@ -80,7 +83,7 @@ export const PageTwoStory: React.FC<PageTwoStoryProps> = ({ onContinueToCeremony
                     subtitle: featuredMoment.subtitle,
                   })
                 }
-                className="relative w-full max-w-[300px] aspect-[4/5] rounded-t-[150px] rounded-b-2xl overflow-hidden bg-[#F6F8F5] border-2 border-[#C5A869]/55 shadow-[0_14px_34px_rgba(54,75,51,0.16)] cursor-pointer group"
+                className="relative w-full max-w-[300px] aspect-[4/5] rounded-t-[150px] rounded-b-2xl overflow-hidden bg-[#F6F8F5] border-2 border-[#C5A869]/60 shadow-[0_18px_40px_rgba(184,86,107,0.16)] cursor-pointer group"
               >
                 <img
                   src={featuredMoment.image}
@@ -114,7 +117,7 @@ export const PageTwoStory: React.FC<PageTwoStoryProps> = ({ onContinueToCeremony
                 Dressed in Tradition, United for Life
               </h3>
 
-              <div className="space-y-3 font-romantic text-lg sm:text-xl text-[#2F372E]/90 leading-relaxed italic">
+              <div className="space-y-3 font-romantic text-lg sm:text-xl text-[#2F372E]/90 leading-relaxed italic md:border-l-2 md:border-[#E8A598]/60 md:pl-5">
                 <p>
                   "Before forever, there was a classroom — little glances, shared smiles, and a quiet bond that grew stronger through every season of life."
                 </p>
@@ -124,7 +127,7 @@ export const PageTwoStory: React.FC<PageTwoStoryProps> = ({ onContinueToCeremony
               </div>
 
               <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
-                <span className="px-4 py-1.5 rounded-full bg-[#F3F6F1] border border-[#8FA88B]/40 text-xs font-sans font-semibold tracking-wider uppercase text-[#364B33]">
+                <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#EEF3EB] to-[#FBF2F0] border border-[#C5A869]/45 text-xs font-sans font-bold tracking-wider uppercase text-[#364B33]">
                   {weddingData.date.gregorian} • Guruvayur
                 </span>
               </div>

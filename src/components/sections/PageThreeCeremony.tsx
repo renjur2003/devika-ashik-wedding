@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, MapPin, Heart, Phone, Navigation, Send, MessageCircle, Home, CheckCircle2, User, Users } from 'lucide-react';
+import { Calendar, Clock, MapPin, Heart, Phone, Navigation, Send, MessageCircle, CheckCircle2, User, Users } from 'lucide-react';
 import { weddingData } from '../../data/weddingData';
 import { GaneshaMotif, TempleLampMotif, FloralDivider, CornerOrnament } from '../common/DecorativeMotifs';
 import { triggerRoyalConfetti } from '../../utils/confettiExplosion';
@@ -63,7 +63,7 @@ export const PageThreeCeremony: React.FC = () => {
   };
 
   const generateWhatsAppMessage = () => {
-    const text = `*Wedding RSVP for Devika & Ashish (26.12.2026)*\n` +
+    const text = `*Wedding Attendance Reply for Devika & Ashish (26.12.2026)*\n` +
       `👤 Guest Name: ${guestName || 'Well-wisher'}\n` +
       `👥 Attending: ${attending === 'yes' ? 'Joyfully Attending' : 'Sending Blessings from Afar'}\n` +
       `🔢 Number of Guests: ${guestCount}\n` +
@@ -72,15 +72,17 @@ export const PageThreeCeremony: React.FC = () => {
   };
 
   return (
-    <section id="ceremony-section" className="relative w-full py-20 px-4 sm:px-6 bg-ceremony-pattern text-[#222921] overflow-hidden">
+    <section
+      id="ceremony-section"
+      className="relative w-full py-20 px-4 sm:px-6 text-[#222921] overflow-hidden"
+      style={{
+        background: 'linear-gradient(180deg, #F7ECE9 0%, #FAF6EE 45%, #EEF3EB 100%)',
+      }}
+    >
       
-      {/* Rich Pastel Background Accents & Kasavu Side Framing */}
-      <div className="absolute top-10 right-1/4 w-96 h-96 rounded-full bg-[#8FA88B]/20 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-1/4 w-96 h-96 rounded-full bg-[#E8A598]/22 blur-3xl pointer-events-none" />
-      <div className="hidden md:block absolute inset-y-6 left-6 w-[2px] bg-gradient-to-b from-transparent via-[#C5A869]/45 to-transparent pointer-events-none" />
-      <div className="hidden md:block absolute inset-y-6 left-8 w-[1px] bg-gradient-to-b from-transparent via-[#8FA88B]/35 to-transparent pointer-events-none" />
-      <div className="hidden md:block absolute inset-y-6 right-6 w-[2px] bg-gradient-to-b from-transparent via-[#C5A869]/45 to-transparent pointer-events-none" />
-      <div className="hidden md:block absolute inset-y-6 right-8 w-[1px] bg-gradient-to-b from-transparent via-[#8FA88B]/35 to-transparent pointer-events-none" />
+      {/* Soft Botanical Silk Background Accents */}
+      <div className="absolute top-12 right-1/4 w-96 h-96 rounded-full bg-[#E8A598]/22 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-12 left-1/4 w-96 h-96 rounded-full bg-[#8FA88B]/20 blur-3xl pointer-events-none" />
 
       <div className="max-w-3xl w-full mx-auto relative z-10 space-y-12">
 
@@ -92,16 +94,16 @@ export const PageThreeCeremony: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="text-center space-y-2.5"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-[#8FA88B]/50 shadow-sm text-[#2F442C] text-xs font-sans tracking-[0.2em] uppercase font-bold">
-            <Calendar className="w-3.5 h-3.5 text-[#5A7356]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#C5A869]/45 shadow-sm text-[#2F442C] text-xs font-sans tracking-[0.2em] uppercase font-bold">
+            <Calendar className="w-3.5 h-3.5 text-[#B8566B]" />
             <span>Chapter 03 • The Sacred Union</span>
           </div>
 
-          <h2 className="font-editorial text-3xl sm:text-5xl text-[#263824] font-semibold tracking-wide drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+          <h2 className="font-editorial text-3xl sm:text-5xl text-[#263824] font-semibold tracking-wide">
             Wedding Invitation
           </h2>
 
-          <FloralDivider className="mt-2 opacity-85" color="#6E8A6A" />
+          <FloralDivider className="mt-2 opacity-80" color="#7D9879" />
         </motion.div>
 
         {/* THE OFFICIAL TRADITIONAL INVITATION CARD */}
@@ -110,13 +112,17 @@ export const PageThreeCeremony: React.FC = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9 }}
-          className="relative rounded-3xl bg-[#FFFEFA]/95 backdrop-blur-md border-2 border-[#C5A869]/70 p-6 sm:p-10 shadow-[0_24px_60px_rgba(62,78,58,0.16)] overflow-hidden"
+          className="relative rounded-[2rem] bg-[#FFFDF9]/95 backdrop-blur-md border border-[#C5A869]/60 p-6 sm:p-10 shadow-[0_24px_60px_rgba(62,78,58,0.14)] overflow-hidden"
         >
+          {/* Top & Bottom Pastel Silk Accent Strips */}
+          <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#E8A598] via-[#C5A869] to-[#8FA88B] opacity-85" />
+          <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#8FA88B] via-[#C5A869] to-[#E8A598] opacity-85" />
+
           {/* Ornate Gold Filigree Corners */}
-          <div className="absolute top-3 left-3 opacity-85"><CornerOrnament position="top-left" size={32} color="#B89047" /></div>
-          <div className="absolute top-3 right-3 opacity-85"><CornerOrnament position="top-right" size={32} color="#B89047" /></div>
-          <div className="absolute bottom-3 left-3 opacity-85"><CornerOrnament position="bottom-left" size={32} color="#B89047" /></div>
-          <div className="absolute bottom-3 right-3 opacity-85"><CornerOrnament position="bottom-right" size={32} color="#B89047" /></div>
+          <div className="absolute top-4 left-3.5 opacity-80"><CornerOrnament position="top-left" size={30} color="#B89047" /></div>
+          <div className="absolute top-4 right-3.5 opacity-80"><CornerOrnament position="top-right" size={30} color="#B89047" /></div>
+          <div className="absolute bottom-4 left-3.5 opacity-80"><CornerOrnament position="bottom-left" size={30} color="#B89047" /></div>
+          <div className="absolute bottom-4 right-3.5 opacity-80"><CornerOrnament position="bottom-right" size={30} color="#B89047" /></div>
 
           {/* Inner hairline border */}
           <div className="absolute inset-2.5 sm:inset-3.5 rounded-2xl border border-[#C5A869]/35 pointer-events-none" />
@@ -178,7 +184,7 @@ export const PageThreeCeremony: React.FC = () => {
           <FloralDivider className="my-3 opacity-60" color="#6E8A6A" />
 
           {/* Date & Muhurtham Details (REQUIREMENT 7: 6:30 AM to 7:00 AM) */}
-          <div className="my-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#F4F7F2] to-[#FAF4EA] border-2 border-[#8FA88B]/50 shadow-inner text-center space-y-1.5">
+          <div className="my-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#EEF3EB] via-[#FAF6EE] to-[#FBF2F0] border border-[#C5A869]/45 shadow-sm text-center space-y-1.5">
             <div className="flex items-center justify-center gap-2 text-[#263824]">
               <Calendar className="w-5 h-5 text-[#B89047]" />
               <span className="font-editorial text-lg sm:text-xl font-bold tracking-wider uppercase">
@@ -201,7 +207,7 @@ export const PageThreeCeremony: React.FC = () => {
           {/* Two Event Venues Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
             {/* Thalikettu Venue */}
-            <div className="p-4 sm:p-5 rounded-2xl border border-[#C5A869]/55 bg-[#FAF5EB]/85 shadow-sm text-left">
+            <div className="p-4 sm:p-5 rounded-2xl border border-[#C5A869]/40 border-l-4 border-l-[#B8566B] bg-white/90 shadow-sm text-left">
               <div className="flex items-center gap-2 text-[#263824] mb-1">
                 <MapPin className="w-4 h-4 text-[#B8566B]" />
                 <span className="text-[11px] font-sans tracking-widest uppercase font-bold text-[#3B5237]">
@@ -229,7 +235,7 @@ export const PageThreeCeremony: React.FC = () => {
             </div>
 
             {/* Celebration Venue */}
-            <div className="p-4 sm:p-5 rounded-2xl border border-[#C5A869]/55 bg-[#FAF5EB]/85 shadow-sm text-left">
+            <div className="p-4 sm:p-5 rounded-2xl border border-[#C5A869]/40 border-l-4 border-l-[#5F7D5B] bg-white/90 shadow-sm text-left">
               <div className="flex items-center gap-2 text-[#263824] mb-1">
                 <Heart className="w-4 h-4 text-[#B8566B]" />
                 <span className="text-[11px] font-sans tracking-widest uppercase font-bold text-[#3B5237]">
@@ -254,25 +260,6 @@ export const PageThreeCeremony: React.FC = () => {
                 <Navigation className="w-3.5 h-3.5" />
                 <span>Get Directions (Google Maps)</span>
               </a>
-            </div>
-          </div>
-
-          {/* Family Addresses & Contact Area */}
-          <div className="mt-5 pt-4 border-t border-[#E3D9C6] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans text-[#2D332C]/90">
-            <div className="flex items-start gap-2">
-              <Home className="w-4 h-4 text-[#5A7356] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-bold text-[#263824]">{bride.name}'s Residence:</p>
-                <p>{bride.address}</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2">
-              <Home className="w-4 h-4 text-[#5A7356] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-bold text-[#263824]">{groom.name}'s Residence:</p>
-                <p>{groom.address}</p>
-              </div>
             </div>
           </div>
 
@@ -456,7 +443,7 @@ export const PageThreeCeremony: React.FC = () => {
                     className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#5F7D5B] to-[#749170] hover:from-[#526E4E] hover:to-[#668262] text-white font-sans text-xs tracking-[0.2em] uppercase font-bold shadow-[0_8px_22px_rgba(95,125,91,0.35)] hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>Confirm RSVP</span>
+                    <span>Confirm Attendance</span>
                   </button>
                 </form>
               ) : (
@@ -468,7 +455,7 @@ export const PageThreeCeremony: React.FC = () => {
                     Thank You, {guestName}!
                   </h4>
                   <p className="font-romantic italic text-base text-[#2D332C]/80">
-                    Your warm RSVP has been recorded. We look forward to celebrating with you!
+                    Your attendance reply has been recorded. We look forward to celebrating with you!
                   </p>
                   <a
                     href={generateWhatsAppMessage()}
