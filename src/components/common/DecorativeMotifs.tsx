@@ -316,16 +316,15 @@ export const KeralaThaliDivider: React.FC<{ className?: string }> = ({ className
     <div className="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-[#C59B38]" />
     {/* Left Jasmine Bud */}
     <span className="w-2 h-2 rounded-full bg-white border border-[#C59B38]/70 shadow-sm" />
-    {/* Sacred Golden Thali / Minnu */}
+    {/* Sacred Hindu Lotus (Padma) Motif */}
     <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="6" r="2.2" stroke="#B08B3E" strokeWidth="1.2" />
-      <path
-        d="M16 9 C10 13, 8 20, 16 28 C24 20, 22 13, 16 9 Z"
-        fill="#D4AF37"
-        stroke="#8A6518"
-        strokeWidth="1"
-      />
-      <path d="M16 12 V24 M12 18 H20" stroke="#FFF7D6" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M16 5 C13 11, 13 17, 16 23 C19 17, 19 11, 16 5 Z" fill="#D4AF37" stroke="#8A6518" strokeWidth="0.9" />
+      <path d="M16 23 C10 19, 8 13, 10 8 C13 11, 15 16, 16 23 Z" fill="#E8C666" stroke="#8A6518" strokeWidth="0.8" />
+      <path d="M16 23 C22 19, 24 13, 22 8 C19 11, 17 16, 16 23 Z" fill="#E8C666" stroke="#8A6518" strokeWidth="0.8" />
+      <path d="M16 23 C8 22, 5 17, 6 13 C10 15, 13 19, 16 23 Z" fill="#C59B38" stroke="#8A6518" strokeWidth="0.8" />
+      <path d="M16 23 C24 22, 27 17, 26 13 C22 15, 19 19, 16 23 Z" fill="#C59B38" stroke="#8A6518" strokeWidth="0.8" />
+      <path d="M11 25 H21" stroke="#8A6518" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="16" cy="26.5" r="1.3" fill="#7A1C24" />
     </svg>
     {/* Right Jasmine Bud */}
     <span className="w-2 h-2 rounded-full bg-white border border-[#C59B38]/70 shadow-sm" />

@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, MapPin, Heart, Phone, Navigation, Send, MessageCircle, CheckCircle2, User, Users } from 'lucide-react';
+import { Calendar, Clock, MapPin, Heart, Phone, Navigation, Send, MessageCircle, CheckCircle2, User, Users, Share2, Copy, Check } from 'lucide-react';
 import { weddingData } from '../../data/weddingData';
 import { GaneshaMotif, GlowingNilavilakku, KeralaParaMotif, KeralaThaliDivider, MullappooKurutholaAccent, CornerOrnament } from '../common/DecorativeMotifs';
 import { triggerRoyalConfetti } from '../../utils/confettiExplosion';
 import { doorSound } from '../../utils/doorSound';
+import { getShareUrl, getWhatsAppShareUrl, shareInvitationWithImage } from '../../utils/shareHelper';
 
 interface TimeLeft {
   days: number;
@@ -46,6 +47,25 @@ export const PageThreeCeremony: React.FC = () => {
   const [blessingMessage, setBlessingMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [hasSentLove, setHasSentLove] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleShareInvitation = async () => {
+    const result = await shareInvitationWithImage();
+    if (result === 'copied') {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
+    }
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(getShareUrl());
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const handleRSVPSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,9 +141,6 @@ export const PageThreeCeremony: React.FC = () => {
                   <span className="font-bold text-[#7A1C24]">Daughter of: </span>
                   {bride.parents}
                 </p>
-                <p className="font-sans text-[11px] sm:text-xs text-[#5C4A3E] max-w-lg mx-auto leading-relaxed">
-                  {bride.grandparents}
-                </p>
               </div>
 
               <div className="flex items-center justify-center gap-4 py-1">
@@ -154,12 +171,6 @@ export const PageThreeCeremony: React.FC = () => {
               <p className="font-sans text-xs text-[#2D4F2E] font-bold tracking-widest uppercase">
                 Malayalam Date: {date.malayalam}
               </p>
-              <div className="pt-1 flex items-center justify-center gap-2">
-                <Clock className="w-4 h-4 text-[#7A1C24]" />
-                <span className="font-sans text-xs sm:text-sm font-bold tracking-wider text-[#7A1C24]">
-                  MUHURTHAM: 6:30 AM – 7:00 AM
-                </span>
-              </div>
             </div>
 
             {/* Two Typographic Venue Columns */}
@@ -194,7 +205,8 @@ export const PageThreeCeremony: React.FC = () => {
                   {venues.celebration.name}
                 </p>
                 <p className="font-sans text-xs text-[#5C4A3E]">{venues.celebration.location}</p>
-                <p className="font-sans text-xs text-[#5C4A3E] font-medium">Wedding Feast (Sadhya) &amp; Reception</p>
+                <p className="font-sans text-xs text-[#5C4A3E] font-medium">Wedding Feast (Sadhya)</p>
+                <p className="font-sans text-xs text-[#7A1C24] font-semibold">Time: 10:30 AM – 11:30 AM</p>
                 <a
                   href={venues.celebration.mapUrl}
                   target="_blank"
@@ -411,8 +423,8 @@ export const PageThreeCeremony: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          {/* Send Love Button */}
-          <div className="pt-4 border-t border-[#C59B38]/35 text-center">
+          {/* Send Love & Share Invitation */}
+          <div className="pt-5 border-t border-[#C59B38]/35 text-center space-y-4">
             <button
               onClick={handleSendLove}
               className="inline-flex items-center gap-2 px-6 py-2.5 border border-[#7A1C24]/50 bg-[#FBF7EC] hover:bg-[#7A1C24] text-[#7A1C24] hover:text-white text-xs font-sans font-bold tracking-wider uppercase transition-colors cursor-pointer"
@@ -420,6 +432,41 @@ export const PageThreeCeremony: React.FC = () => {
               <Heart className={`w-4 h-4 ${hasSentLove ? 'fill-current' : ''}`} />
               <span>{hasSentLove ? 'Love & Blessings Sent! ❤️' : 'Send Love to Devika & Ashish'}</span>
             </button>
+
+            <div className="pt-3 border-t border-[#C59B38]/20">
+              <p className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#5C4A3E] font-bold mb-3">
+                Share This Wedding Invitation
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleShareInvitation}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#7A1C24] hover:bg-[#5E141B] text-[#FFFDF7] border border-[#C59B38]/60 text-xs font-sans font-bold tracking-wider uppercase transition-colors cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Share Invitation</span>
+                </button>
+
+                <a
+                  href={getWhatsAppShareUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] border border-[#25D366]/45 text-xs font-sans font-bold tracking-wider uppercase transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                  <span>WhatsApp</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FBF7EC] hover:bg-[#F1E8D8] text-[#2A1F18] border border-[#C59B38]/60 text-xs font-sans font-bold tracking-wider uppercase transition-colors cursor-pointer"
+                >
+                  {copiedLink ? <Check className="w-3.5 h-3.5 text-[#2D4F2E]" /> : <Copy className="w-3.5 h-3.5 text-[#8A6518]" />}
+                  <span>{copiedLink ? 'Link Copied!' : 'Copy Link'}</span>
+                </button>
+              </div>
+            </div>
           </div>
         </motion.div>
 

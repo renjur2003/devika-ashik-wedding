@@ -58,15 +58,15 @@ export const PageTwoStory: React.FC<PageTwoStoryProps> = ({ onContinueToCeremony
                   "Before forever, there was a classroom — little glances, shared smiles, and a quiet bond that grew stronger through every season of life."
                 </p>
                 <p>
-                  "Now, dressed in traditional Kerala grace and surrounded by the blessings of our families, we step hand in hand into a lifetime of love and togetherness."
+                  "Surrounded by the blessings of our families, we step hand in hand into a lifetime of love and togetherness."
                 </p>
               </div>
 
               <KeralaThaliDivider className="md:justify-start !py-0.5" />
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#C59B38]/30">
-                <span className="font-calligraphy text-2xl sm:text-3xl text-[#7A1C24] pt-3">
-                  — Devika &amp; Ashish
+                <span className="font-editorial text-xl sm:text-2xl text-[#7A1C24] font-semibold tracking-wide whitespace-nowrap pt-3">
+                  — Devika <span className="font-calligraphy text-2xl sm:text-3xl font-normal">&amp;</span> Ashish
                 </span>
 
                 <button
