@@ -230,3 +230,135 @@ export const DAMonogram: React.FC<{ className?: string; size?: number }> = ({
   </div>
 );
 
+// Detailed Glowing Kerala Nilavilakku (Brass Oil Lamp with Lit Flame)
+export const GlowingNilavilakku: React.FC<{ className?: string; size?: number }> = ({
+  className = '',
+  size = 44,
+}) => (
+  <svg
+    width={size}
+    height={size * 1.4}
+    viewBox="0 0 64 96"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={`inline-block ${className}`}
+    aria-label="Glowing Kerala Nilavilakku"
+  >
+    <defs>
+      <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#FFF7C2" stopOpacity="0.95" />
+        <stop offset="50%" stopColor="#FFB800" stopOpacity="0.45" />
+        <stop offset="100%" stopColor="#FF7A00" stopOpacity="0" />
+      </radialGradient>
+      <linearGradient id="brassBody" x1="18" y1="30" x2="46" y2="90" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#F5DC8A" />
+        <stop offset="50%" stopColor="#C59B38" />
+        <stop offset="100%" stopColor="#7C5912" />
+      </linearGradient>
+    </defs>
+    {/* Warm Flame Halo */}
+    <circle cx="32" cy="18" r="16" fill="url(#flameGlow)" />
+    {/* Lit Flame */}
+    <path d="M32 6 C28 14 25 19 25 23 C25 27 28 29.5 32 29.5 C36 29.5 39 27 39 23 C39 19 36 14 32 6 Z" fill="#FF9800" />
+    <path d="M32 11 C30 16 28.5 19.5 28.5 22.5 C28.5 25 30 27 32 27 C34 27 35.5 25 35.5 22.5 C35.5 19.5 34 16 32 11 Z" fill="#FFF7D6" />
+    {/* Oil Bowl & Finial */}
+    <path d="M16 34 C16 39 23 42 32 42 C41 42 48 39 48 34 Z" fill="url(#brassBody)" />
+    <ellipse cx="32" cy="34" rx="16" ry="3.5" fill="#DFBA52" stroke="#8A6518" strokeWidth="0.8" />
+    {/* Stem */}
+    <rect x="30" y="42" width="4" height="32" fill="url(#brassBody)" />
+    <ellipse cx="32" cy="52" rx="6" ry="2.2" fill="#DFBA52" />
+    <ellipse cx="32" cy="64" rx="7" ry="2.4" fill="#C59B38" />
+    {/* Tiered Base */}
+    <path d="M22 74 L42 74 L46 82 L18 82 Z" fill="url(#brassBody)" />
+    <ellipse cx="32" cy="84" rx="18" ry="4" fill="#8A6518" />
+    <ellipse cx="32" cy="83" rx="16" ry="3" fill="#D4AF37" />
+  </svg>
+);
+
+// Traditional Kerala Golden Para (Paddy Vessel with Coconut Blossom / Thengu Pookkula)
+export const KeralaParaMotif: React.FC<{ className?: string; size?: number }> = ({
+  className = '',
+  size = 46,
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 80 80"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={`inline-block ${className}`}
+    aria-label="Kerala Para with Coconut Blossom"
+  >
+    {/* Coconut Blossom (Pookkula) Sprays */}
+    <path d="M40 36 C32 22, 22 14, 14 14" stroke="#C59B38" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M40 36 C36 20, 32 10, 28 8" stroke="#D4AF37" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M40 36 C44 20, 48 10, 52 8" stroke="#D4AF37" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M40 36 C48 22, 58 14, 66 14" stroke="#C59B38" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M40 36 V10" stroke="#B08B3E" strokeWidth="1.8" strokeLinecap="round" />
+    {[
+      [14, 14], [20, 17], [28, 8], [33, 15], [40, 10], [47, 15], [52, 8], [60, 17], [66, 14],
+    ].map(([cx, cy], i) => (
+      <circle key={i} cx={cx} cy={cy} r="2.3" fill="#F5E29F" stroke="#B08B3E" strokeWidth="0.7" />
+    ))}
+    {/* Overflowing Golden Paddy */}
+    <path d="M22 38 C28 29, 52 29, 58 38 Z" fill="#E8C666" stroke="#9A7320" strokeWidth="0.8" />
+    {/* Brass Para Vessel */}
+    <path d="M20 38 H60 L56 68 H24 Z" fill="#C59B38" stroke="#7C5912" strokeWidth="1.2" />
+    <rect x="18" y="38" width="44" height="5" rx="2" fill="#E8C666" stroke="#7C5912" strokeWidth="0.8" />
+    <rect x="21" y="51" width="38" height="4" rx="1.5" fill="#E8C666" stroke="#7C5912" strokeWidth="0.7" />
+    <rect x="22" y="64" width="36" height="5" rx="2" fill="#8A6518" />
+  </svg>
+);
+
+// Kerala Golden Thali (Minnu) & Mullappoo Jasmine Divider
+export const KeralaThaliDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div className={`flex items-center justify-center gap-3 py-2 ${className}`}>
+    <div className="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-[#C59B38]" />
+    {/* Left Jasmine Bud */}
+    <span className="w-2 h-2 rounded-full bg-white border border-[#C59B38]/70 shadow-sm" />
+    {/* Sacred Golden Thali / Minnu */}
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="6" r="2.2" stroke="#B08B3E" strokeWidth="1.2" />
+      <path
+        d="M16 9 C10 13, 8 20, 16 28 C24 20, 22 13, 16 9 Z"
+        fill="#D4AF37"
+        stroke="#8A6518"
+        strokeWidth="1"
+      />
+      <path d="M16 12 V24 M12 18 H20" stroke="#FFF7D6" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+    {/* Right Jasmine Bud */}
+    <span className="w-2 h-2 rounded-full bg-white border border-[#C59B38]/70 shadow-sm" />
+    <div className="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#C59B38]" />
+  </div>
+);
+
+// White Mullappoo (Jasmine) & Kuruthola (Tender Coconut Leaf) Corner Sprig
+export const MullappooKurutholaAccent: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
+  <svg
+    width="68"
+    height="68"
+    viewBox="0 0 80 80"
+    fill="none"
+    className={`pointer-events-none opacity-85 ${flip ? '-scale-x-100' : ''}`}
+    aria-hidden="true"
+  >
+    {/* Kuruthola tender leaves */}
+    <path d="M6 6 C26 10, 44 18, 60 32 C40 28, 22 20, 6 6 Z" fill="#4D7044" fillOpacity="0.65" />
+    <path d="M6 6 C10 26, 18 44, 32 60 C28 40, 20 22, 6 6 Z" fill="#6F915E" fillOpacity="0.6" />
+    {/* White Mullappoo Jasmine buds */}
+    {[
+      [22, 16],
+      [34, 22],
+      [16, 26],
+      [26, 34],
+      [44, 28],
+    ].map(([cx, cy], i) => (
+      <g key={i} transform={`translate(${cx}, ${cy})`}>
+        <circle r="4.2" fill="#FFFFFF" stroke="#C59B38" strokeWidth="0.7" />
+        <circle r="1.4" fill="#D4AF37" />
+      </g>
+    ))}
+  </svg>
+);
+

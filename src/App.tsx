@@ -37,7 +37,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FDFBF7] text-[#2D332C] selection:bg-[#8FA88B]/30 selection:text-[#364B33]">
+    <div className="relative min-h-screen bg-[#EFE8DC] text-[#2A1F18] selection:bg-[#6D1D2C]/20 selection:text-[#2A1F18]">
       {/* Cinematic Grand Wedding Entrance Gate */}
       {showEntrance && (
         <CinematicWeddingEntrance
@@ -58,10 +58,10 @@ export function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setShowEntrance(true);
           }}
-          className="fixed top-4 left-4 z-40 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#FAF6EE] text-[#364B33] border border-[#8FA88B]/40 shadow-sm backdrop-blur-md text-[10px] sm:text-xs font-sans tracking-wider uppercase font-semibold flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
-          title="Watch the grand 3D wedding entrance again"
+          className="fixed top-4 left-4 z-40 px-3.5 py-1.5 rounded-full bg-[#FFFDF8]/95 hover:bg-white text-[#2A1F18] border border-[#B08B3E]/55 shadow-sm backdrop-blur-md text-[10px] sm:text-xs font-sans tracking-wider uppercase font-semibold flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
+          title="Watch the wedding invitation opening again"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#C5A869]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#6D1D2C]" />
           <span>Rewatch Entrance</span>
         </button>
       )}

@@ -1,6 +1,6 @@
 /**
  * Romantic Ambient Audio Engine
- * Automatically checks for custom audio at /audio/bgm.mp3.
+ * Automatically checks for custom audio at /audio/wedding-bgm.mp4.
  * If not present, procedurally generates a soothing, gentle piano-chords & ambient strings soundscape.
  */
 
@@ -19,8 +19,9 @@ class RomanticAudioEngine {
     if (typeof window !== 'undefined') {
       this.audioElement = new Audio();
       this.audioElement.loop = true;
+      this.audioElement.preload = 'auto';
       this.audioElement.volume = this.volume;
-      this.audioElement.src = '/audio/bgm.mp3';
+      this.audioElement.src = '/audio/wedding-bgm.mp4';
 
       this.audioElement.addEventListener('play', () => this.notify(true));
       this.audioElement.addEventListener('pause', () => this.notify(false));
