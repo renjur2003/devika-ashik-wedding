@@ -6,7 +6,7 @@ import autoprefixer from 'autoprefixer';
 const siteHost =
   process.env.VERCEL_PROJECT_PRODUCTION_URL ||
   process.env.VERCEL_URL ||
-  'devika-ashik-wedding-letharajan7736-2154.vercel.app';
+  'devika-ashish-wedding.vercel.app';
 
 const siteUrl = siteHost.startsWith('http') ? siteHost : `https://${siteHost}`;
 
